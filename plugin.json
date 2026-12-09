@@ -1,17 +1,17 @@
 {
-  "name": "Oxo Synth2",
+  "name": "Khaki Synth",
   "manufacturer": "veltrea",
   "version": "1.0.0",
   "format": "vst2",
   "kind": "instrument",
-  "uid": "VoX2",
+  "uid": "VKhk",
   "numInputs": 0,
   "numOutputs": 2,
   "category": "Synth",
-  "file32": "VST/oxo-synth2-arm32.so",
-  "file64": "VST/oxo-synth2-arm64.so",
-  "description": "Oxo Synth2 (a Synth1 recreation, MIT) running on the MPC. Loads .sy1 patches (personal build).",
+  "file32": "VST/khaki-synth-arm32.so",
+  "file64": "VST/khaki-synth-arm64.so",
+  "description": "A Synth1-style synth for the MPC, built on the Oxo Synth2 engine (MIT). Plays .sy1 patches.",
   "author": "veltrea",
-  "url": "https://github.com/chab/oxo_synth2",
+  "url": "https://github.com/veltrea/khaki-synth",
   "license": "MIT"
 }

@@ -1,16 +1,20 @@
-# Oxo Synth2 の MPC 版
+# Khaki Synth
 
-[Oxo Synth2](https://github.com/chab/oxo_synth2) を、Akai MPC のプラグイン（VST2・楽器）にしたものです。
-Oxo Synth2 は、ソフトのシンセサイザー Synth1 を再現した、公開されているソフトです。
-組み立てには `../sdk` の MPC Plugin SDK を使います。
+Akai MPC で動く、Synth1 の形のシンセサイザーのプラグイン（VST2・楽器）です。Synth1 の音色ファイル（`.sy1`）を鳴らせます。
+音を作る部分は [Oxo Synth2](https://github.com/chab/oxo_synth2) から持ってきました。Oxo Synth2 は、Francois Chabloz さんが Synth1 を再現した、公開されているソフトです（MIT ライセンス）。
+このプラグインは、私が個人で MPC に移したものです。Oxo Synth2 の作者や Synth1 の作者が作ったものではなく、問い合わせ先でもありません。
+「Oxo」「Oxo Synth2」という名前は元の作者のものなので、別の名前を付けました。
 
-**個人で使うためのものです。** 「Oxo Synth2」という名前は元の作者のもので、MIT ライセンスの対象外です。
-人に渡すときは、プラグインの名前を変えてください。
+## 入れ方
+
+[Releases](https://github.com/veltrea/khaki-synth/releases) から zip を落として展開します。
+中の `veltrea - VST - Khaki Synth` フォルダを、MPC のドライブ（SD カード・USB メモリ・内蔵ドライブ）の `VST2 Plugins` フォルダへ入れます。
+MPC OS 3.10.1 以降で、外部プラグインの対応を有効にする必要があります。MPC Sample では動きません。
 
 ## 中身
 
 - 音を作る部分は、元の `EngineCore` のコードを書き換えずに `src/engine/` へ写したものです（元のコミット `5a7765b`）。
-- `src/OxoSynth2.cpp` が、エンジンと MPC の枠組みをつなぎます。元の 99 個のパラメータに、音量・Bank・Patch を足しました。
+- `src/KhakiSynth.cpp` が、エンジンと MPC の枠組みをつなぎます。元の 99 個のパラメータに、音量・Bank・Patch を足しました。
 - 画面は MPC 用に描き直しました。色と形は元の画面に合わせました（黄土色の地、暗い見出しの帯、赤い指針の黒いつまみ、水色の文字の音色の表示）。
 - 音色は 186 個です。「Madame Eljay」の 128 個と、「Synth2 Factory」の 58 個（最初が元の INIT）を、`.sy1` ファイルから読みます。
 
@@ -29,7 +33,7 @@ PATCH のページで Bank と Patch のつまみを回すと、音色が変わ�
 
 ## 自分の音色を足す
 
-MPC の `VST2 Plugins/Presets/veltrea - VST - Oxo Synth2/` に `.sy1` ファイルを置きます。
+MPC の `VST2 Plugins/Presets/veltrea - VST - Khaki Synth/` に `.sy1` ファイルを置きます。
 中のフォルダ 1 つが 1 つのバンクになります。フォルダに入れないファイルは、まとめて「User」というバンクになります。
 プラグインを読み込むときに読みます。バンクは 128 個、音色は全部で 1024 個までです。それを超えた分は読みません。
 
@@ -37,9 +41,9 @@ MPC の `VST2 Plugins/Presets/veltrea - VST - Oxo Synth2/` に `.sy1` ファイ�
 
 MPC の PRESET メニューは、音色を 1 列に並べます（フォルダが出るのは MPC に組み込まれた純正のシンセだけです）。
 PRESET の名前の横のフォルダの絵を押すと、Load の画面が開きます。この画面は
-`MPC Documents/Plugin Presets/Instruments/veltrea - VST - Oxo Synth2/` を表示します。
+`MPC Documents/Plugin Presets/Instruments/veltrea - VST - Khaki Synth/` を表示します。
 プラグインは読み込まれるたびに、すべての音色をそこへ `<バンク>/NNN <名前>.xpl` として書き出します。そのため、バンクがフォルダとして出ます。
-書くのは、無いファイルと中身が変わったファイルだけです。書いたファイルの一覧（`.oxo-synth2-written`）を残し、
+書くのは、無いファイルと中身が変わったファイルだけです。書いたファイルの一覧（`.khaki-synth-written`）を残し、
 自分で保存したプリセットは書き換えも削除もしません。
 `tools/test_user_banks.py` で、パソコンの上に MPC と同じフォルダを作って試せます。
 
@@ -55,7 +59,7 @@ python3 art/make_skins.py        # skins/ とページのボタンの割り当�
 sh tools/package.sh              # 組み立てる（Mac 用の試験版、32 ビット ARM、64 ビット ARM）
 ```
 
-できあがるのは `build/veltrea - VST - Oxo Synth2/` です。MPC OS 3.10.1 以降で、外部プラグインの対応を有効にしたものが要ります。MPC Sample では動きません。
+できあがるのは `build/veltrea - VST - Khaki Synth/` です。MPC OS 3.10.1 以降で、外部プラグインの対応を有効にしたものが要ります。MPC Sample では動きません。
 
 ## 確かめたこと
 

@@ -10,5 +10,5 @@ OUT=build/compare
 mkdir -p "$OUT"
 clang++ -std=c++17 -O2 -w -Itests/compare -Isrc/engine -I../sdk/framework \
   tests/compare/compare.cpp -o "$OUT/compare"
-SWITCH2=1 V3=1 FRESH=1 PRE=1.0 "$OUT/compare" build/native/oxo-synth2.dylib \
+SWITCH2=1 V3=1 FRESH=1 PRE=1.0 "$OUT/compare" build/native/khaki-synth.dylib \
   "Content/Presets/Synth2 Factory" "Content/Presets/Madame Eljay" | grep -v "^DIFF.*e-3[0-9]"

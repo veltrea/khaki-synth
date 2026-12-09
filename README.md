@@ -1,17 +1,23 @@
-# Oxo Synth2 for MPC
+# Khaki Synth
 
-An Akai MPC plugin (VST2, instrument) built from [Oxo Synth2](https://github.com/chab/oxo_synth2),
-an open-source recreation of the Synth1 software synthesizer. It is made with the MPC Plugin SDK
-in `../sdk`.
+A Synth1-style synthesizer plugin (VST2, instrument) for the Akai MPC. It plays Synth1 `.sy1`
+patches. The sound engine is taken from [Oxo Synth2](https://github.com/chab/oxo_synth2), an
+open-source (MIT) recreation of Synth1 by Francois Chabloz. This is an independent port, not
+made or supported by the Oxo Synth2 author or by the author of Synth1. The names "Oxo" and
+"Oxo Synth2" belong to their author, so this port uses its own name.
 
-**For personal use.** The name "Oxo Synth2" belongs to its author and is not covered by the
-MIT license. Rename the plugin before giving it to anyone else.
+## Install
+
+Download the zip from [Releases](https://github.com/veltrea/khaki-synth/releases), unzip it and
+copy the folder `veltrea - VST - Khaki Synth` into the `VST2 Plugins` folder on your MPC's drive
+(SD card, USB drive or internal drive). It needs MPC OS 3.10.1 or later with external plugin
+support turned on. It does not run on the MPC Sample.
 
 ## What it is
 
 - The sound engine is the original `EngineCore` code, copied unchanged into `src/engine/`
   (upstream commit `5a7765b`).
-- `src/OxoSynth2.cpp` connects the engine to the MPC framework: 99 original parameters,
+- `src/KhakiSynth.cpp` connects the engine to the MPC framework: 99 original parameters,
   plus Volume, Bank and Patch.
 - The screen is redrawn for the MPC in the colours of the original (khaki panel, dark
   section bars, black knobs with a red pointer, a cyan patch display).
@@ -34,7 +40,7 @@ list selects the same patches.
 
 ## Your own patches
 
-Put `.sy1` files in `VST2 Plugins/Presets/veltrea - VST - Oxo Synth2/` on the MPC. Each subfolder
+Put `.sy1` files in `VST2 Plugins/Presets/veltrea - VST - Khaki Synth/` on the MPC. Each subfolder
 becomes one bank; loose files form a bank called "User". They are read when the plugin loads.
 At most 128 banks and 1024 patches; files beyond that are not read.
 
@@ -42,10 +48,10 @@ At most 128 banks and 1024 patches; files beyond that are not read.
 
 The MPC's PRESET menu lists all patches in one flat list (the MPC gives folders there only to
 its own built-in synths). The folder icon beside the PRESET name opens the Load screen, which
-shows `MPC Documents/Plugin Presets/Instruments/veltrea - VST - Oxo Synth2/`. Each time the
+shows `MPC Documents/Plugin Presets/Instruments/veltrea - VST - Khaki Synth/`. Each time the
 plugin loads, it writes every patch there as `<bank>/NNN <name>.xpl`, so the banks show up as
 folders. It writes only missing or changed files, keeps a list of the files it wrote
-(`.oxo-synth2-written`), and never changes or removes presets you saved yourself.
+(`.khaki-synth-written`), and never changes or removes presets you saved yourself.
 `tools/test_user_banks.py` tests this on a computer with a fake MPC drive.
 
 ## Build
@@ -61,7 +67,7 @@ python3 art/make_skins.py        # generates skins/ and the page keys
 sh tools/package.sh              # builds (Mac test build, 32-bit and 64-bit ARM)
 ```
 
-The result is `build/veltrea - VST - Oxo Synth2/`. It needs MPC OS 3.10.1 or later with
+The result is `build/veltrea - VST - Khaki Synth/`. It needs MPC OS 3.10.1 or later with
 external plugin support turned on. It does not run on the MPC Sample.
 
 ## What has been checked

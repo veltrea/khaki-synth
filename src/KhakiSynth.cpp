@@ -1,4 +1,4 @@
-// Oxo Synth2 for the MPC (veltrea, personal build)
+// Khaki Synth for the MPC (veltrea)
 //
 // The sound engine is Oxo Synth2's EngineCore (https://github.com/chab/oxo_synth2,
 // MIT License, Copyright (c) 2026 Francois Chabloz), copied unchanged into
@@ -276,10 +276,10 @@ std::vector<std::string> listFolders(const std::string& folder)
 
 } // namespace
 
-class OxoSynth2 : public mpc::Plugin
+class KhakiSynth : public mpc::Plugin
 {
 public:
-    OxoSynth2() : mpc::Plugin(makeInfo()), synth_(new s2::Synth())
+    KhakiSynth() : mpc::Plugin(makeInfo()), synth_(new s2::Synth())
     {
         // 1. Read the patches first: the Bank / Patch ranges depend on them.
         addSy1Root(mpc::contentPath("Presets"), "Presets");
@@ -528,7 +528,7 @@ private:
     // Every patch is written there as "<bank>/NNN <name>.xpl", the MPC's own preset
     // format, so the banks show up as folders. A file is written only when it is
     // missing or is one this plugin wrote that no longer matches its patch. The
-    // plugin keeps a list of the files it wrote (.oxo-synth2-written: path, time,
+    // plugin keeps a list of the files it wrote (.khaki-synth-written: path, time,
     // size); files the user saved are never on it, so they are never changed or
     // removed. A listed file whose patch is gone is removed, unless the file was
     // changed since (the MPC wrote over it).
@@ -629,7 +629,7 @@ private:
         std::vector<std::pair<std::string, Stamp>> before;
         {
             std::string text;
-            mpc::readTextFile(root + "/.oxo-synth2-written", text);
+            mpc::readTextFile(root + "/.khaki-synth-written", text);
             size_t pos = 0;
             while (pos < text.size())
             {
@@ -735,14 +735,14 @@ private:
         std::string list;
         for (const auto& a : after)
             list += a.first + "\t" + std::to_string(a.second.time) + "\t" + std::to_string(a.second.size) + "\n";
-        const std::string listTmp = root + "/.oxo-synth2-written.tmp";
+        const std::string listTmp = root + "/.khaki-synth-written.tmp";
         if (std::FILE* f = std::fopen(listTmp.c_str(), "wb"))
         {
             const bool ok = std::fwrite(list.data(), 1, list.size(), f) == list.size();
-            if (std::fclose(f) == 0 && ok) std::rename(listTmp.c_str(), (root + "/.oxo-synth2-written").c_str());
+            if (std::fclose(f) == 0 && ok) std::rename(listTmp.c_str(), (root + "/.khaki-synth-written").c_str());
             else std::remove(listTmp.c_str());
         }
-        if (written > 0 || removed > 0) mpc::log("Oxo Synth2: preset files: %d written, %d removed", written, removed);
+        if (written > 0 || removed > 0) mpc::log("Khaki Synth: preset files: %d written, %d removed", written, removed);
 #else
         (void)entries;
 #endif
@@ -751,9 +751,9 @@ private:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo info;
-        info.name = "Oxo Synth2";
+        info.name = "Khaki Synth";
         info.vendor = "veltrea";
-        info.uniqueId = MPC_FOURCC('V', 'o', 'X', '2');
+        info.uniqueId = MPC_FOURCC('V', 'K', 'h', 'k');
         info.version = 1000;
         info.isInstrument = true;
         info.numInputs = 0;
@@ -776,4 +776,4 @@ private:
     float scratch_[kScratch] = {};
 };
 
-MPC_PLUGIN_ENTRY(OxoSynth2)
+MPC_PLUGIN_ENTRY(KhakiSynth)

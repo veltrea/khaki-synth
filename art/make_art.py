@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the Oxo Synth2 MPC panel art and writes ui.json from one page table.
+"""Draws the Khaki Synth MPC panel art and writes ui.json from one page table.
 
 The look follows the Oxo Synth2 editor (khaki panel, dark section header bars
 with white titles, black knobs with a red pointer, a dark green LCD with cyan
@@ -198,11 +198,11 @@ def draw_patch_page():
     img = Image.new("RGB", (W, H), PANEL)
     d = ImageDraw.Draw(img)
     # title bar, as on the original's top line
-    d.text((24, 18), "Oxo Synth2", font=font(40), fill=(30, 30, 30))
+    d.text((24, 18), "Khaki Synth", font=font(40), fill=(30, 30, 30))
     d.text((262, 34), "Virtual Analog", font=font(24), fill=(30, 30, 30))
     badge = (918, 18, 1252, 62)
     d.rectangle(badge, fill=RED, outline=(60, 10, 10), width=2)
-    d.text((936, 28), "a Synth1 recreation", font=font(22), fill=(250, 250, 246))
+    d.text((936, 28), "plays .sy1 patches", font=font(22), fill=(250, 250, 246))
     # the LCD
     d.rounded_rectangle(LCD_BOX, radius=14, fill=LCD, outline=LCD_EDGE, width=4)
     lf = font(18)

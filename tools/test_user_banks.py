@@ -2,8 +2,8 @@
 """Tests the user's own banks on this computer (no MPC needed).
 
 It builds a fake MPC drive in a temporary folder:
-    <drive>/VST2 Plugins/veltrea - VST - Oxo Synth2/   (the native build + Content)
-    <drive>/VST2 Plugins/Presets/veltrea - VST - Oxo Synth2/<bank>/*.sy1   (the user's banks)
+    <drive>/VST2 Plugins/veltrea - VST - Khaki Synth/   (the native build + Content)
+    <drive>/VST2 Plugins/Presets/veltrea - VST - Khaki Synth/<bank>/*.sy1   (the user's banks)
     <drive>/MPC Documents/                                  (so the plugin writes .xpl files)
 then loads the plugin with tools/xpl_states (build/xpl/xpl_states) and checks:
   - every user bank shows on the Bank knob, with its patches on the Patch knob
@@ -24,8 +24,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-FOLDER = "veltrea - VST - Oxo Synth2"
-DYLIB = os.path.join(PROJECT, "build", "native", "oxo-synth2.dylib")
+FOLDER = "veltrea - VST - Khaki Synth"
+DYLIB = os.path.join(PROJECT, "build", "native", "khaki-synth.dylib")
 TOOL = os.path.join(PROJECT, "build", "xpl", "xpl_states")
 FACTORY = os.path.join(PROJECT, "Content", "Presets")
 
