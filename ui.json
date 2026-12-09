@@ -1,0 +1,535 @@
+{
+  "qlinkGroups": "rows",
+  "kit": {
+    "theme": "mono",
+    "accent": "ff82e8f4"
+  },
+  "knobImage": "knob.png",
+  "knobFrames": 127,
+  "style": {
+    "background": "ffccc78b",
+    "accent": "ffc41c1c",
+    "text": "ff1a1a1a",
+    "muted": "ff46443c",
+    "display": "ff82e8f4"
+  },
+  "pages": [
+    {
+      "name": "PATCH",
+      "layout": "free",
+      "background": "page_patch.png",
+      "controls": [
+        {
+          "param": "Bank",
+          "widget": "display",
+          "x": 360,
+          "y": 150,
+          "w": 862,
+          "h": 110
+        },
+        {
+          "param": "Patch",
+          "widget": "display",
+          "x": 360,
+          "y": 360,
+          "w": 862,
+          "h": 130
+        },
+        {
+          "param": "Volume",
+          "widget": "knob",
+          "x": 23,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "name": "OSC",
+      "background": "page_osc.png",
+      "controls": [
+        {
+          "param": "Osc1 Wave",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc1 Det",
+          "widget": "knob"
+        },
+        {
+          "param": "Osc1 FM",
+          "widget": "knob"
+        },
+        {
+          "param": "Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Sub Wave",
+          "widget": "switch"
+        },
+        {
+          "param": "Sub Level",
+          "widget": "knob"
+        },
+        {
+          "param": "Sub Oct",
+          "widget": "switch"
+        },
+        {
+          "param": "Key Shift",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Osc2 Wave",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc2 Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Osc2 Fine",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Osc2 Track",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc Mix",
+          "widget": "knob"
+        },
+        {
+          "param": "P/W",
+          "widget": "knob"
+        },
+        {
+          "param": "Ring",
+          "widget": "switch"
+        },
+        {
+          "param": "Sync",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "OSC MOD",
+      "background": "page_oscmod.png",
+      "controls": [
+        {
+          "param": "M.Env",
+          "widget": "switch"
+        },
+        {
+          "param": "M.Env A",
+          "widget": "knob"
+        },
+        {
+          "param": "M.Env D",
+          "widget": "knob"
+        },
+        {
+          "param": "M.Env Amt",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "M.Env Dest",
+          "widget": "switch"
+        },
+        {
+          "param": "Osc Phase",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FILTER",
+      "background": "page_filter.png",
+      "controls": [
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Reso",
+          "widget": "knob"
+        },
+        {
+          "param": "Sat",
+          "widget": "knob"
+        },
+        {
+          "param": "Flt Track",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Flt Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Flt Amt",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Flt Vel",
+          "widget": "switch"
+        },
+        "empty",
+        {
+          "param": "Flt A",
+          "widget": "knob"
+        },
+        {
+          "param": "Flt D",
+          "widget": "knob"
+        },
+        {
+          "param": "Flt S",
+          "widget": "knob"
+        },
+        {
+          "param": "Flt R",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "AMP",
+      "background": "page_amp.png",
+      "controls": [
+        {
+          "param": "Amp A",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp D",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp S",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp R",
+          "widget": "knob"
+        },
+        {
+          "param": "Gain",
+          "widget": "knob"
+        },
+        {
+          "param": "Amp Vel",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "LFO",
+      "background": "page_lfo.png",
+      "controls": [
+        {
+          "param": "LFO1",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO1 Wave",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "LFO1 Speed",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO1 Amt",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO1 Dest",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "LFO1 Tempo",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO1 Key",
+          "widget": "switch"
+        },
+        "empty",
+        {
+          "param": "LFO2",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO2 Wave",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "LFO2 Speed",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO2 Amt",
+          "widget": "knob"
+        },
+        {
+          "param": "LFO2 Dest",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "LFO2 Tempo",
+          "widget": "switch"
+        },
+        {
+          "param": "LFO2 Key",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "FX/EQ",
+      "background": "page_fxeq.png",
+      "controls": [
+        {
+          "param": "Effect",
+          "widget": "switch"
+        },
+        {
+          "param": "FX Type",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "FX Ctrl1",
+          "widget": "knob"
+        },
+        {
+          "param": "FX Ctrl2",
+          "widget": "knob"
+        },
+        {
+          "param": "FX Level",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "EQ Freq",
+          "widget": "knob"
+        },
+        {
+          "param": "EQ Level",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "EQ Q",
+          "widget": "knob"
+        },
+        {
+          "param": "EQ Tone",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Pan",
+          "widget": "knob",
+          "polarity": "bipolar"
+        }
+      ]
+    },
+    {
+      "name": "DLY/CHO",
+      "background": "page_dlycho.png",
+      "controls": [
+        {
+          "param": "Delay",
+          "widget": "switch"
+        },
+        {
+          "param": "Dly Type",
+          "widget": "switch"
+        },
+        {
+          "param": "Dly Time",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Dly Spread",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Dly Fdbk",
+          "widget": "knob"
+        },
+        {
+          "param": "Dly Tone",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Dly D/W",
+          "widget": "knob"
+        },
+        "empty",
+        {
+          "param": "Chorus",
+          "widget": "switch"
+        },
+        {
+          "param": "Cho Type",
+          "widget": "switch"
+        },
+        {
+          "param": "Cho Time",
+          "widget": "knob"
+        },
+        {
+          "param": "Cho Depth",
+          "widget": "knob"
+        },
+        {
+          "param": "Cho Rate",
+          "widget": "knob"
+        },
+        {
+          "param": "Cho Fdbk",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Cho Level",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "VOICE",
+      "background": "page_voice.png",
+      "controls": [
+        {
+          "param": "Play Mode",
+          "widget": "switch"
+        },
+        {
+          "param": "Poly",
+          "widget": "knob"
+        },
+        {
+          "param": "Porta",
+          "widget": "knob"
+        },
+        {
+          "param": "Porta Auto",
+          "widget": "switch"
+        },
+        {
+          "param": "Unison",
+          "widget": "switch"
+        },
+        {
+          "param": "Uni Voices",
+          "widget": "knob"
+        },
+        {
+          "param": "Uni Detune",
+          "widget": "knob"
+        },
+        {
+          "param": "Uni Phase",
+          "widget": "knob"
+        },
+        {
+          "param": "Uni Spread",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Uni Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        }
+      ]
+    },
+    {
+      "name": "ARP/MIDI",
+      "background": "page_arpmidi.png",
+      "controls": [
+        {
+          "param": "Arp",
+          "widget": "switch"
+        },
+        {
+          "param": "Arp Type",
+          "widget": "switch"
+        },
+        {
+          "param": "Arp Range",
+          "widget": "switch"
+        },
+        {
+          "param": "Arp Beat",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Arp Gate",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "Src1",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Assign1",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Sens1",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Bend Range",
+          "widget": "knob"
+        },
+        {
+          "param": "Src2",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Assign2",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Sens2",
+          "widget": "knob",
+          "polarity": "bipolar"
+        }
+      ]
+    }
+  ]
+}

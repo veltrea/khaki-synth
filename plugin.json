@@ -1,0 +1,17 @@
+{
+  "name": "Oxo Synth2",
+  "manufacturer": "veltrea",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "VoX2",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/oxo-synth2-arm32.so",
+  "file64": "VST/oxo-synth2-arm64.so",
+  "description": "Oxo Synth2 (a Synth1 recreation, MIT) running on the MPC. Loads .sy1 patches (personal build).",
+  "author": "veltrea",
+  "url": "https://github.com/chab/oxo_synth2",
+  "license": "MIT"
+}
