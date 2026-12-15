@@ -20,6 +20,8 @@ MPC OS 3.10.1 以降で、外部プラグインの対応を有効にする必要
 
 ## ページ
 
+つまみは Synth1 と同じです。一つ一つの働きは、[Synth1 のマニュアル](https://daichilab.sakura.ne.jp/softsynth/synmanu/readme.html)を見てください。
+
 | ボタン | 1 回目 | 2 回目 |
 |---|---|---|
 | 1 | PATCH（バンクと音色の名前、音量） | |

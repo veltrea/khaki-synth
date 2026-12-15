@@ -16,6 +16,7 @@
 //   mpc::readFile(path, bytes)     whole file into a vector; false if it cannot be read
 //   mpc::readTextFile(path, text)
 //   mpc::listFiles(folder, ".txt") names of the files in a folder with that extension, sorted
+//   mpc::listFolders(folder)       names of the folders in a folder, sorted
 //
 // How it works: the library asks the OS where its own code was loaded from (/proc/self/maps on
 // Linux, dladdr on macOS, GetModuleHandleEx on Windows), then walks up from that file to the first
@@ -243,6 +244,39 @@ inline std::vector<std::string> listFiles(const std::string& folder, const std::
         closedir(d);
     }
 #endif
+    std::sort(names.begin(), names.end(), [&](const std::string& a, const std::string& b)
+    {
+        const std::string la = lower(a), lb = lower(b);
+        return la != lb ? la < lb : a < b;
+    });
+    return names;
+}
+
+// Names of the folders in a folder, sorted without regard to case. Names starting with '.' are left out.
+inline std::vector<std::string> listFolders(const std::string& folder)
+{
+    std::vector<std::string> names;
+#if defined(_WIN32)
+    WIN32_FIND_DATAA fd;
+    HANDLE h = FindFirstFileA((folder + "/*").c_str(), &fd);
+    if (h != INVALID_HANDLE_VALUE)
+    {
+        do { if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && fd.cFileName[0] != '.') names.push_back(fd.cFileName); } while (FindNextFileA(h, &fd));
+        FindClose(h);
+    }
+#else
+    if (DIR* d = opendir(folder.c_str()))
+    {
+        while (dirent* e = readdir(d))
+        {
+            const std::string n = e->d_name;
+            struct stat st;
+            if (!n.empty() && n[0] != '.' && stat((folder + "/" + n).c_str(), &st) == 0 && S_ISDIR(st.st_mode)) names.push_back(n);
+        }
+        closedir(d);
+    }
+#endif
+    auto lower = [](std::string t) { for (char& c : t) if (c >= 'A' && c <= 'Z') c = (char)(c - 'A' + 'a'); return t; };
     std::sort(names.begin(), names.end(), [&](const std::string& a, const std::string& b)
     {
         const std::string la = lower(a), lb = lower(b);

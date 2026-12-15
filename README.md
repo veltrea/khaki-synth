@@ -26,6 +26,9 @@ support turned on. It does not run on the MPC Sample.
 
 ## Pages
 
+The knobs are the same as Synth1's. For what each one does, see the
+[Synth1 manual](https://daichilab.sakura.ne.jp/softsynth/synmanu/readmeeng.html).
+
 | Function key | First press | Second press |
 |---|---|---|
 | 1 | PATCH (bank and patch name, volume) | |

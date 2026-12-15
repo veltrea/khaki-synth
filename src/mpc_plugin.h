@@ -362,6 +362,12 @@ public:
     // Optional: extra state beyond parameters (sequencer patterns, sample data...).
     virtual void saveExtraState(std::vector<uint8_t>& out) { (void)out; }
     virtual void loadExtraState(const uint8_t* data, size_t size) { (void)data; (void)size; }
+    // Optional: a project without extra state was loaded (one saved by a version that had none). The
+    // parameters are set already.
+    virtual void stateLoadedWithoutExtra() {}
+    // Optional: program i has been chosen and every parameter set, before the host hears about it. For
+    // parameters that move each other, put back the one that counts.
+    virtual void programLoaded(int i) { (void)i; }
     // Optional: custom value text. Return false to use the default formatting.
     virtual bool formatValue(int index, float plainValue, std::string& out) { (void)index; (void)plainValue; (void)out; return false; }
 
@@ -568,6 +574,7 @@ public:
         }
         uint32_t extraLen = 0;
         if (getU32(extraLen) && pos + extraLen <= size && extraLen > 0) loadExtraState(data + pos, extraLen);
+        else stateLoadedWithoutExtra();
         stateLoadPending_.store(true, std::memory_order_release);
         return true;
     }
@@ -741,6 +748,7 @@ public:
         currentProgram_ = i;
         const Program& p = programs_[(size_t)i];
         for (int k = 0; k < numParams() && k < (int)p.plainValues.size(); ++k) set(k, p.plainValues[(size_t)k]);
+        programLoaded(i);
         stateLoadPending_.store(true, std::memory_order_release);
         // The MPC does not re-read the parameters after a program change by itself: without this
         // its knobs and faders keep showing the old values. Tell it about every parameter, then
@@ -962,7 +970,8 @@ inline VstIntPtr dispatcher(AEffect* e, VstInt32 opcode, VstInt32 index, VstIntP
     Plugin* p = self(e);
     if (p == nullptr) return 0;
     char* str = static_cast<char*>(ptr);
-    const int kStr = 32; // we never write more than this many chars (+NUL) into host string buffers
+    const int kStr = 32; // we never write more than this many bytes (with the NUL) into host string buffers
+    const int kDisplayStr = 64; // the same for value text: file names (cabinet IRs, models) can be long
 
     switch (opcode)
     {
@@ -987,7 +996,7 @@ inline VstIntPtr dispatcher(AEffect* e, VstInt32 opcode, VstInt32 index, VstIntP
             copyString(str, kStr, p->param(index).unit.c_str()); return 0;
         case effGetParamDisplay:
             if (index < 0 || index >= p->numParams()) return 0;
-            copyString(str, kStr, p->displayText(index).c_str()); return 0;
+            copyString(str, kDisplayStr, p->displayText(index).c_str()); return 0;
         case effGetParamName:
             if (index < 0 || index >= p->numParams()) return 0;
             copyString(str, kStr, p->param(index).name.c_str()); return 0;
