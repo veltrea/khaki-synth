@@ -5,6 +5,10 @@ Akai MPC で動く、Synth1 の形のシンセサイザーのプラグイン（V
 このプラグインは、私が個人で MPC に移したものです。Oxo Synth2 の作者や Synth1 の作者が作ったものではなく、問い合わせ先でもありません。
 「Oxo」「Oxo Synth2」という名前は元の作者のものなので、別の名前を付けました。
 
+## マニュアル
+
+画面の写真つきの使い方は [docs/manual/MANUAL.ja.md](docs/manual/MANUAL.ja.md) にあります。
+
 ## 入れ方
 
 [Releases](https://github.com/veltrea/khaki-synth/releases) から zip を落として展開します。
@@ -35,8 +39,23 @@ PATCH のページで Bank と Patch のつまみを回すと、音色が変わ�
 
 ## 自分の音色を足す
 
-MPC の `VST2 Plugins/Presets/veltrea - VST - Khaki Synth/` に `.sy1` ファイルを置きます。
-中のフォルダ 1 つが 1 つのバンクになります。フォルダに入れないファイルは、まとめて「User」というバンクになります。
+Khaki Synth を入れたドライブの `VST2 Plugins` フォルダの中に、`Presets` フォルダを作ります。
+その中に、Khaki Synth 本体と同じ名前の `veltrea - VST - Khaki Synth` フォルダを作り、`.sy1` ファイルを置きます。
+
+```
+（ドライブのいちばん上）
+└ VST2 Plugins
+   ├ veltrea - VST - Khaki Synth      ← Khaki Synth 本体（入れたときのフォルダ）
+   └ Presets                          ← 自分で作る
+      └ veltrea - VST - Khaki Synth   ← 自分で作る。本体と同じ名前にする
+         ├ My Pads                    ← 好きな名前のフォルダ。1 つが 1 つのバンクになる
+         │  ├ 音色1.sy1
+         │  └ 音色2.sy1
+         └ My Leads
+            └ 音色3.sy1
+```
+
+`veltrea - VST - Khaki Synth` の中のフォルダ 1 つが 1 つのバンクになります。フォルダに入れないファイルは、まとめて「User」というバンクになります。
 プラグインを読み込むときに読みます。バンクは 128 個、音色は全部で 1024 個までです。それを超えた分は読みません。
 
 ## バンクを MPC の Load の画面にフォルダとして出す

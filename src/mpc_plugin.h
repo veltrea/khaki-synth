@@ -310,6 +310,8 @@ struct PluginInfo
     int         latencySamples = 0;
     int         tailSamples = 0;         // 0 = unknown, 1 = no tail, n = n samples of decay after input stops
     bool        presetFiles = true;      // also list preset files as programs (docs/presets.md)
+    const char* slotName = nullptr;      // EXPERIMENT: short name reported as the VST "effect name"
+                                         // (nullptr = use name). The product string stays `name`.
 };
 
 struct ProcessContext
@@ -1065,7 +1067,7 @@ inline VstIntPtr dispatcher(AEffect* e, VstInt32 opcode, VstInt32 index, VstIntP
         case effSetSpeakerArrangement: return 0;
         case effGetPlugCategory: return p->info().isInstrument ? kPlugCategSynth : kPlugCategEffect;
         case effSetBypass: return 0;
-        case effGetEffectName: copyString(str, kVstMaxEffectNameLen + 1, p->info().name); return 1;
+        case effGetEffectName: copyString(str, kVstMaxEffectNameLen + 1, p->info().slotName != nullptr ? p->info().slotName : p->info().name); return 1;
         case effGetVendorString: copyString(str, kVstMaxVendorStrLen + 1, p->info().vendor); return 1;
         case effGetProductString: copyString(str, kVstMaxProductStrLen + 1, p->info().name); return 1;
         case effGetVendorVersion: return p->info().version;

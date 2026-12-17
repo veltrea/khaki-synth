@@ -6,6 +6,10 @@ open-source (MIT) recreation of Synth1 by Francois Chabloz. This is an independe
 made or supported by the Oxo Synth2 author or by the author of Synth1. The names "Oxo" and
 "Oxo Synth2" belong to their author, so this port uses its own name.
 
+## Manual
+
+The illustrated manual is [docs/manual/MANUAL.md](docs/manual/MANUAL.md).
+
 ## Install
 
 Download the zip from [Releases](https://github.com/veltrea/khaki-synth/releases), unzip it and
@@ -43,9 +47,24 @@ list selects the same patches.
 
 ## Your own patches
 
-Put `.sy1` files in `VST2 Plugins/Presets/veltrea - VST - Khaki Synth/` on the MPC. Each subfolder
-becomes one bank; loose files form a bank called "User". They are read when the plugin loads.
-At most 128 banks and 1024 patches; files beyond that are not read.
+On the drive where you installed Khaki Synth, make a `Presets` folder inside `VST2 Plugins`.
+Inside it, make a folder with the same name as the plugin folder, `veltrea - VST - Khaki Synth`, and put your `.sy1` files there.
+
+```
+(top of the drive)
+└ VST2 Plugins
+   ├ veltrea - VST - Khaki Synth      <- the plugin (the folder you installed)
+   └ Presets                          <- make this
+      └ veltrea - VST - Khaki Synth   <- make this; same name as the plugin folder
+         ├ My Pads                    <- any name; each folder is one bank
+         │  ├ patch1.sy1
+         │  └ patch2.sy1
+         └ My Leads
+            └ patch3.sy1
+```
+
+Each folder inside `veltrea - VST - Khaki Synth` becomes one bank; loose files form a bank called "User".
+They are read when the plugin loads. At most 128 banks and 1024 patches; files beyond that are not read.
 
 ## Banks as folders in the MPC's Load screen
 
