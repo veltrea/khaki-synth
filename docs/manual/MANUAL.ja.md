@@ -59,7 +59,7 @@ MPC の OS の版の確かめ方と、この設定の画面は、[MPC で外部�
 
 ## トラックに読み込むには、トラックミキサーでトラックの名前をダブルタップし、PLUGIN の欄で Khaki Synth を選びます
 
-Khaki Synth は楽器のプラグインなので、プラグインのトラックに読み込みます。
+Khaki Synth は音源プラグインなので、プラグイントラックに読み込みます。
 
 先にプロジェクト（曲のデータ）を開いておいてください。プロジェクトが開いていないと、トラックミキサーでトラックを編集できません。
 
@@ -74,9 +74,10 @@ Khaki Synth は楽器のプラグインなので、プラグインのトラッ�
 
    ![トラックミキサー。4 番のトラック Plugin 001 の名前の所を白い枠で囲んである](images/18_track_mixer.png)
 
-3. **TRACK SETTINGS**（トラックの設定）の窓が開きます。**Plugin Settings** の下の **PLUGIN** の欄を押すと、欄に赤い枠が付きます。この欄をダブルタップします
+3. 上に **TRACK SETTINGS** と書かれたウィンドウが開きます。ウィンドウの中ほどに、左上に小さく **PLUGIN** と書かれた欄があります（右隣は **PRESET** の欄です）。この欄をダブルタップします（1 回だけタップしたときは、欄に赤い枠が付くだけで一覧は開きません）
+   - PLUGIN の欄が見えないときは、ウィンドウの中を指で上下にスクロールして探してください
 
-   ![TRACK SETTINGS の窓。Plugin Settings の下の PLUGIN の欄に赤い枠が付いている](images/19_track_settings.png)
+   ![TRACK SETTINGS のウィンドウ。PLUGIN の欄に赤い枠が付いている](images/19_track_settings.png)
 
 4. プラグインの一覧が開きます。**External Plugins → veltrea → Khaki Synth** を選び、**SELECT** を押します
 

@@ -74,9 +74,10 @@ Open a project (the song data) first. Without one, the Track Mixer has no tracks
 
    ![The Track Mixer. The name of track 4, Plugin 001, is framed in white](images/18_track_mixer.png)
 
-3. The **TRACK SETTINGS** window opens. Tap the **PLUGIN** field under **Plugin Settings**; a red frame appears around it. Double-tap the field
+3. A window titled **TRACK SETTINGS** opens. In the middle of it is a field with a small **PLUGIN** label at its top left (the **PRESET** field is to its right). Double-tap this field. A single tap only puts a red frame around it; it does not open the list
+   - If you cannot see the PLUGIN field, scroll the window up or down with your finger
 
-   ![The TRACK SETTINGS window. The PLUGIN field under Plugin Settings has a red frame](images/19_track_settings.png)
+   ![The TRACK SETTINGS window. The PLUGIN field has a red frame](images/19_track_settings.png)
 
 4. The plugin list opens. Choose **External Plugins → veltrea → Khaki Synth** and tap **SELECT**
 
