@@ -1,2 +1,6 @@
 title: Khaki Synth
 description: A Synth1-style synthesizer plugin for Akai MPC
+brand: Khaki Synth
+repo: veltrea/khaki-synth
+exclude:
+  - DESIGN.md

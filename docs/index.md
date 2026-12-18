@@ -1,6 +1,7 @@
 # Khaki Synth
 
 Khaki Synth は、Akai MPC の中で動くシンセサイザーのプラグインです。Synth1 の音色ファイル（`.sy1`）を鳴らせます。
+
 Khaki Synth is a synthesizer plugin that runs inside an Akai MPC. It plays Synth1 patch files (`.sy1`).
 
 - [マニュアル（日本語）](manual/MANUAL.ja.md)

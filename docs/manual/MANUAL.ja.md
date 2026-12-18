@@ -68,23 +68,23 @@ Khaki Synth は楽器のプラグインなので、プラグインのトラッ�
 
 1. 本体の **Menu** ボタンを押し、**TRACK MIXER** を押します
 
-![メニューの画面。TRACK MIXER を赤い枠で囲んである](images/17_menu_track_mixer.png)
+   ![メニューの画面。TRACK MIXER を赤い枠で囲んである](images/17_menu_track_mixer.png)
 
 2. トラックミキサーが開きます。Khaki Synth を読み込むトラックの名前の所（下の画面では 4 番の「Plugin 001」。白い枠）をダブルタップします
 
-![トラックミキサー。4 番のトラック Plugin 001 の名前の所を白い枠で囲んである](images/18_track_mixer.png)
+   ![トラックミキサー。4 番のトラック Plugin 001 の名前の所を白い枠で囲んである](images/18_track_mixer.png)
 
 3. **TRACK SETTINGS**（トラックの設定）の窓が開きます。**Plugin Settings** の下の **PLUGIN** の欄を押すと、欄に赤い枠が付きます。この欄をダブルタップします
 
-![TRACK SETTINGS の窓。Plugin Settings の下の PLUGIN の欄に赤い枠が付いている](images/19_track_settings.png)
+   ![TRACK SETTINGS の窓。Plugin Settings の下の PLUGIN の欄に赤い枠が付いている](images/19_track_settings.png)
 
 4. プラグインの一覧が開きます。**External Plugins → veltrea → Khaki Synth** を選び、**SELECT** を押します
 
-![プラグインの一覧。External Plugins → veltrea の中で Khaki Synth が選ばれ、右下の SELECT が押されて明るくなっている](images/20_plugin_list_select.png)
+   ![プラグインの一覧。External Plugins → veltrea の中で Khaki Synth が選ばれ、右下の SELECT が押されて明るくなっている](images/20_plugin_list_select.png)
 
 5. Khaki Synth がトラックに読み込まれ、トラックミキサーの画面に戻ります。戻るのは、TRACK SETTINGS を開く前に選んでいたタブ（VOLUME・SENDS・EFFECTS など）です
 
-![SELECT を押したあとのトラックミキサー。下のタブは EFFECTS が選ばれている](images/21_track_mixer_after_select.png)
+   ![SELECT を押したあとのトラックミキサー。下のタブは EFFECTS が選ばれている](images/21_track_mixer_after_select.png)
 
 ### Track View からも読み込めます
 

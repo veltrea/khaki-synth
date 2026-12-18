@@ -68,23 +68,23 @@ Open a project (the song data) first. Without one, the Track Mixer has no tracks
 
 1. Press the **Menu** button and tap **TRACK MIXER**
 
-![The menu screen with TRACK MIXER framed in red](images/17_menu_track_mixer.png)
+   ![The menu screen with TRACK MIXER framed in red](images/17_menu_track_mixer.png)
 
 2. The Track Mixer opens. Double-tap the name of the track to load Khaki Synth onto (here track 4, "Plugin 001", framed in white)
 
-![The Track Mixer. The name of track 4, Plugin 001, is framed in white](images/18_track_mixer.png)
+   ![The Track Mixer. The name of track 4, Plugin 001, is framed in white](images/18_track_mixer.png)
 
 3. The **TRACK SETTINGS** window opens. Tap the **PLUGIN** field under **Plugin Settings**; a red frame appears around it. Double-tap the field
 
-![The TRACK SETTINGS window. The PLUGIN field under Plugin Settings has a red frame](images/19_track_settings.png)
+   ![The TRACK SETTINGS window. The PLUGIN field under Plugin Settings has a red frame](images/19_track_settings.png)
 
 4. The plugin list opens. Choose **External Plugins → veltrea → Khaki Synth** and tap **SELECT**
 
-![The plugin list. Khaki Synth is selected under External Plugins → veltrea, and SELECT at the bottom right is lit while pressed](images/20_plugin_list_select.png)
+   ![The plugin list. Khaki Synth is selected under External Plugins → veltrea, and SELECT at the bottom right is lit while pressed](images/20_plugin_list_select.png)
 
 5. Khaki Synth is loaded onto the track and you return to the Track Mixer, on the tab you had open before TRACK SETTINGS (VOLUME, SENDS, EFFECTS and so on)
 
-![The Track Mixer after tapping SELECT, with the EFFECTS tab selected](images/21_track_mixer_after_select.png)
+   ![The Track Mixer after tapping SELECT, with the EFFECTS tab selected](images/21_track_mixer_after_select.png)
 
 ### You can also load it from Track View
 
