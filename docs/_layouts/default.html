@@ -17,7 +17,7 @@
     <nav><a href="https://github.com/{{ site.repo }}">GitHub</a></nav>
   </div>
 </header>
-<main class="content">
+<main class="content{% if page.landing %} landing{% endif %}">
 {{ content }}
 </main>
 <footer class="site-footer">
