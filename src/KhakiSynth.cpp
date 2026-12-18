@@ -754,7 +754,7 @@ private:
         info.name = "Khaki Synth";
         info.vendor = "veltrea";
         info.uniqueId = MPC_FOURCC('V', 'K', 'h', 'k');
-        info.version = 1000;
+        info.version = 900;
         info.isInstrument = true;
         info.numInputs = 0;
         info.numOutputs = 2;
