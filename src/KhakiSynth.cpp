@@ -368,6 +368,22 @@ public:
         applying_ = false;
     }
 
+    // ---- state loading (a user .xpl preset, a project) -------------------------
+    // The framework's internalLoadState() only sets the values: without telling
+    // the MPC, its screen kept showing the old knob values until the plugin
+    // screen was closed and opened again. Khaki Synth has no extra state.
+    void loadExtraState(const uint8_t* data, size_t size) override
+    {
+        (void)data; (void)size;
+        notifyAllParameters();
+    }
+    void stateLoadedWithoutExtra() override { notifyAllParameters(); }
+    void notifyAllParameters()
+    {
+        for (int k = 0; k < numParams(); ++k) notifyHostParameterChanged(k);
+        requestDisplayUpdate();
+    }
+
     bool formatValue(int index, float plainValue, std::string& out) override
     {
         const int v = (int)std::lround(plainValue);
